@@ -53,6 +53,32 @@ Until those secrets exist, the workflow skips the upload with a warning instead 
 Local static preview without Node: `python -m http.server 4173 --directory public`
 (Python's server ignores `.htaccess`, so it doesn't show the security headers.)
 
+## Working on the next version: `extended` branch + Vercel preview (from 2026-12-08)
+
+- `main` = the live site. Every push to `main` deploys to https://jamescolife.com (Namecheap). Don't push to it directly.
+- `extended` = the next version of the site. Design and UX upgrades collect here and are previewed on Vercel,
+  not on Namecheap, so no new cPanel subdomain or FTP account is needed.
+- Each upgrade is its own branch off `extended` (for example `ux/logo-weight`), opened as a pull request
+  **into `extended`**. Vercel posts a preview link on every branch and pull request.
+- When Kes is happy with `extended`, one pull request `extended` → `main` puts it live on Namecheap.
+  Before that merge, bump the `?v=` asset version on every page so browsers fetch the new CSS/JS.
+- `vercel.json` (repo root) serves `public/` as-is with the same security headers as `public/.htaccess`, plus
+  `X-Robots-Tag: noindex` so the preview copy never competes with the live site in search. Namecheap never
+  reads `vercel.json`; Vercel never reads `.htaccess`. Keep their headers in step.
+
+One-time Vercel setup (done by Kes in the browser, no passwords in files):
+1. vercel.com → sign in with the `jamescohq` GitHub account → Add New → Project → import `jamescohq/jamesco-site`.
+   Framework preset: **Other**. Leave build settings empty; `vercel.json` sets them.
+2. Project → Settings → Git → Production Branch: **`extended`**. (So the project's main vercel.app address shows the
+   next version, not a copy of what's already live.)
+3. Collaborator: GitHub → repo Settings → Collaborators → add Dylon with **Write**. Protect `main`
+   (Settings → Branches: require a pull request with 1 approval) so only approved work reaches the live site.
+
+Note: on Vercel's free Hobby plan, a private repo only deploys commits whose Git author is the Vercel account owner.
+Commits authored as `jamescohq` deploy; commits Dylon makes under their own GitHub name may be blocked
+("Git author must have access"). Options: Dylon commits on this machine as `jamescohq`, the project moves to Vercel Pro
+with Dylon as a member, or deploys run from a GitHub Action with a Vercel token.
+
 ## Security review (2026-11-26)
 
 | ID | Severity | Finding | Status |
