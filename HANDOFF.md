@@ -105,7 +105,7 @@ From the full audit (phone + desktop, every page). One branch each.
 
 - **`public/contact.html`, `public/assets/contact.js` and `public/enquiry.php`** belong to the Contact page work, which
   is waiting for the real WhatsApp number and email. As of today it is **not on GitHub yet**. It's uncommitted on
-  branch `contact-options` in the local folder `James_Co_Website_Exportsite`. It also edits every page (asset version) and `style.css`, so expect
+  branch `contact-options` in the local folder `James_Co_Website_Export/site`. It also edits every page (asset version) and `style.css`, so expect
   merge conflicts with `extended` when it lands:
   - In `style.css`, keep both added blocks.
   - In the pages, take theirs, then re-run `scripts/add_link_previews.py`.
