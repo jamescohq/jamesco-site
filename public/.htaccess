@@ -35,7 +35,7 @@ AddType image/webp .webp
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(webp|png|svg)$">
+  <FilesMatch "\.(webp|png|svg|jpg|ico)$">
     Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
   </FilesMatch>
 </IfModule>

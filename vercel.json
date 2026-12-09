@@ -57,7 +57,7 @@
       ]
     },
     {
-      "source": "/assets/(.*)\\.(webp|png|svg)",
+      "source": "/(.*)\\.(webp|png|svg|jpg|ico)",
       "headers": [
         {
           "key": "Cache-Control",
