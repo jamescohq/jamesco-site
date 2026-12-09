@@ -92,3 +92,22 @@ nav a[aria-current="page"]{color:#4ed1c8}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---- Readability and tap targets (2026-12-08) ----
+   Small caps labels were 8-10px and button text 9-11px. Raise the floor to stay legible on phones,
+   keep the same look, and give text links a 44px tap height on touch screens. */
+.eyebrow,.art-num,.feature-label,.info-card dt{font-size:11px}
+.pill,.feature-label span,.detail-art small,.hero-bottom{font-size:10px}
+.btn,.inline,.small,.service-grid article>span,.foot b{font-size:12px!important}
+.card-link,.footer-bottom{font-size:11px}
+.hero-photo span,.photo-label,.detail-art .photo-label{font-size:9px}
+.photo-label{padding:6px 8px}
+.back{font-size:13px}
+@media(max-width:760px){
+  .hero-bottom{font-size:9px}
+  .card-link{font-size:11px}
+  .inline{min-height:44px;display:inline-flex;align-items:flex-end}
+  .back{display:inline-flex;align-items:center;min-height:44px}
+  .foot a{padding:6px 0;margin-bottom:8px}
+  .filters button{min-height:44px}
+}
